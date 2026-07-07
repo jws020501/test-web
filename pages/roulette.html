@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>돌림판 룰렛 — 점심 메뉴·벌칙 정하기 | 심심풀이랜드</title>
+<meta name="description" content="항목을 입력하고 돌림판을 돌리세요! 점심 메뉴 고르기, 벌칙 정하기, 발표 순서 뽑기에 최고.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>🎡 돌림판 룰렛</h1>
+  <p class="lead">항목을 넣고 돌리기만 하세요. 점심 메뉴, 벌칙, 발표 순서... 뭐든 룰렛이 정해드립니다!</p>
+  <div class="card center">
+    <label for="items" style="text-align:left">항목 (쉼표로 구분)</label>
+    <input type="text" id="items" value="김치찌개, 돈까스, 초밥, 마라탕, 햄버거, 파스타">
+    <div style="position:relative;display:inline-block;margin-top:16px">
+      <div style="position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:1.6rem;z-index:2">🔻</div>
+      <canvas id="wheel" class="wheel" width="340" height="340"></canvas>
+    </div>
+    <div><button class="btn accent" id="spin">🎡 돌리기!</button></div>
+    <div class="result" id="out"></div>
+  </div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+const cv = $("#wheel"), ctx = cv.getContext("2d");
+const COLORS = ["#4f6ef7", "#ff7a59", "#22a06b", "#f5b731", "#9b59d0", "#38bdf8", "#e5636a", "#65c466"];
+let items = [], angle = 0, spinning = false;
+
+function readItems() {
+  items = $("#items").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+}
+function draw() {
+  const n = items.length, cx = cv.width / 2, cy = cv.height / 2, R = cv.width / 2 - 6;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  for (let i = 0; i < n; i++) {
+    const a0 = angle + (i * 2 * Math.PI) / n;
+    const a1 = angle + ((i + 1) * 2 * Math.PI) / n;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, R, a0, a1);
+    ctx.fillStyle = COLORS[i % COLORS.length];
+    ctx.fill();
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate((a0 + a1) / 2);
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 14px sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText(items[i].slice(0, 8), R - 12, 5);
+    ctx.restore();
+  }
+  ctx.beginPath();
+  ctx.arc(cx, cy, 26, 0, 2 * Math.PI);
+  ctx.fillStyle = "#fff";
+  ctx.fill();
+}
+$("#spin").addEventListener("click", function () {
+  if (spinning) return;
+  readItems();
+  if (items.length < 2) { alert("항목을 2개 이상 입력해주세요!"); return; }
+  spinning = true;
+  $("#out").className = "result";
+  const totalSpin = 6 * Math.PI + Math.random() * 2 * Math.PI;
+  const duration = 3800;
+  const startAngle = angle;
+  let startTs = null;
+  function frame(ts) {
+    if (!startTs) startTs = ts;
+    const t = Math.min((ts - startTs) / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    angle = startAngle + totalSpin * ease;
+    draw();
+    if (t < 1) requestAnimationFrame(frame);
+    else finish();
+  }
+  requestAnimationFrame(frame);
+});
+function finish() {
+  spinning = false;
+  const n = items.length;
+  // 포인터는 12시 방향(-90도)
+  const pointer = (3 * Math.PI / 2 - angle) % (2 * Math.PI);
+  const norm = (pointer + 2 * Math.PI) % (2 * Math.PI);
+  const idx = Math.floor((norm / (2 * Math.PI)) * n) % n;
+  const out = $("#out");
+  out.className = "result show";
+  out.innerHTML = '<div class="big">🎉 ' + items[idx] + "!</div>";
+}
+readItems();
+draw();
+</script>
+</body>
+</html>

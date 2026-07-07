@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단위 변환기 — 길이·무게·온도·평수 | 심심풀이랜드</title>
+<meta name="description" content="cm↔인치, kg↔파운드, 섭씨↔화씨, 평↔제곱미터까지 한 번에 변환하는 만능 단위 변환기.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>📏 단위 변환기</h1>
+  <p class="lead">길이·무게·온도·넓이(평수)를 즉시 변환해드려요.</p>
+  <div class="card">
+    <label for="cat">변환 종류</label>
+    <select id="cat"></select>
+    <label for="val">값 입력</label>
+    <input type="number" id="val" placeholder="숫자를 입력하세요" step="any">
+    <label for="from">단위</label>
+    <select id="from"></select>
+    <div class="result show" id="out" style="margin-top:16px"><span class="muted">값을 입력하면 모든 단위로 변환됩니다.</span></div>
+  </div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+// 기준 단위 대비 배율 (온도는 특수 처리)
+const CATS = {
+  "길이": { units: { "밀리미터(mm)": 0.001, "센티미터(cm)": 0.01, "미터(m)": 1, "킬로미터(km)": 1000, "인치(in)": 0.0254, "피트(ft)": 0.3048, "야드(yd)": 0.9144, "마일(mi)": 1609.344 } },
+  "무게": { units: { "그램(g)": 1, "킬로그램(kg)": 1000, "톤(t)": 1000000, "온스(oz)": 28.3495, "파운드(lb)": 453.592, "돈": 3.75, "근(고기 600g)": 600 } },
+  "넓이": { units: { "제곱미터(㎡)": 1, "평": 3.305785, "제곱킬로미터(㎢)": 1000000, "에이커(ac)": 4046.86, "헥타르(ha)": 10000 } },
+  "온도": { special: true, units: { "섭씨(°C)": 0, "화씨(°F)": 1, "켈빈(K)": 2 } },
+};
+const catSel = $("#cat"), fromSel = $("#from"), val = $("#val");
+Object.keys(CATS).forEach(function (c) {
+  const o = document.createElement("option"); o.value = c; o.textContent = c; catSel.appendChild(o);
+});
+function fillUnits() {
+  fromSel.innerHTML = "";
+  Object.keys(CATS[catSel.value].units).forEach(function (u) {
+    const o = document.createElement("option"); o.value = u; o.textContent = u; fromSel.appendChild(o);
+  });
+  convert();
+}
+function toC(v, unit) {
+  if (unit.indexOf("화씨") === 0) return (v - 32) * 5 / 9;
+  if (unit.indexOf("켈빈") === 0) return v - 273.15;
+  return v;
+}
+function fromC(c, unit) {
+  if (unit.indexOf("화씨") === 0) return c * 9 / 5 + 32;
+  if (unit.indexOf("켈빈") === 0) return c + 273.15;
+  return c;
+}
+function fmtNum(n) {
+  if (!isFinite(n)) return "-";
+  if (Math.abs(n) >= 1000000) return n.toExponential(4);
+  return parseFloat(n.toFixed(6)).toLocaleString("ko-KR", { maximumFractionDigits: 6 });
+}
+function convert() {
+  const cat = CATS[catSel.value];
+  const v = parseFloat(val.value);
+  const out = $("#out");
+  if (isNaN(v)) { out.innerHTML = '<span class="muted">값을 입력하면 모든 단위로 변환됩니다.</span>'; return; }
+  let rows = "";
+  Object.keys(cat.units).forEach(function (u) {
+    if (u === fromSel.value) return;
+    let converted;
+    if (cat.special) converted = fromC(toC(v, fromSel.value), u);
+    else converted = (v * cat.units[fromSel.value]) / cat.units[u];
+    rows += "<tr><td>" + u + "</td><td><strong>" + fmtNum(converted) + "</strong></td></tr>";
+  });
+  out.innerHTML = "<table>" + rows + "</table>";
+}
+catSel.addEventListener("change", fillUnits);
+fromSel.addEventListener("change", convert);
+val.addEventListener("input", convert);
+fillUnits();
+</script>
+</body>
+</html>

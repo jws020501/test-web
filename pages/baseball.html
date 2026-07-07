@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>숫자야구 게임 — 3자리 숫자 추리 | 심심풀이랜드</title>
+<meta name="description" content="서로 다른 3자리 숫자를 추리하는 두뇌 게임! 스트라이크와 볼 힌트로 정답을 찾아보세요.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>⚾ 숫자야구 게임</h1>
+  <p class="lead">컴퓨터가 정한 <strong>서로 다른 숫자 3자리</strong>를 맞혀보세요. 자리와 숫자가 맞으면 <strong>S(스트라이크)</strong>, 숫자만 맞으면 <strong>B(볼)</strong>! 10번 안에 도전.</p>
+  <div class="card">
+    <label for="guess">3자리 숫자 입력 (예: 123, 첫 자리 0 가능, 중복 불가)</label>
+    <input type="text" id="guess" maxlength="3" inputmode="numeric" placeholder="예: 038">
+    <div class="btn-row">
+      <button class="btn" id="throw">던지기 ⚾</button>
+      <button class="btn secondary" id="giveup">포기하고 정답 보기</button>
+    </div>
+    <div class="mt" id="history"></div>
+    <div class="result" id="out"></div>
+  </div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+let secret, tries;
+function newGame() {
+  const digits = shuffleArr("0123456789".split(""));
+  secret = digits.slice(0, 3).join("");
+  tries = 0;
+  $("#history").innerHTML = "";
+  $("#out").className = "result";
+  $("#guess").value = "";
+  $("#guess").focus();
+}
+function endGame(html) {
+  const out = $("#out");
+  out.className = "result show";
+  out.innerHTML = html + '<div class="center mt"><button class="btn" id="retry">🔄 새 게임</button></div>';
+  $("#retry").addEventListener("click", newGame);
+}
+$("#throw").addEventListener("click", function () {
+  const g = $("#guess").value.trim();
+  if (!/^\d{3}$/.test(g)) { alert("숫자 3자리를 입력해주세요!"); return; }
+  if (new Set(g).size !== 3) { alert("서로 다른 숫자 3개여야 해요!"); return; }
+  tries++;
+  let s = 0, b = 0;
+  for (let i = 0; i < 3; i++) {
+    if (g[i] === secret[i]) s++;
+    else if (secret.indexOf(g[i]) !== -1) b++;
+  }
+  const line = document.createElement("div");
+  line.className = "chip";
+  line.style.margin = "3px";
+  line.textContent = tries + "구: " + g + " → " + (s === 0 && b === 0 ? "아웃!" : s + "S " + b + "B");
+  $("#history").appendChild(line);
+  $("#guess").value = "";
+  if (s === 3) {
+    endGame('<div class="big">🎉 홈런! ' + tries + "번 만에 정답 " + secret + "!</div>" +
+      '<p class="center mt">' + (tries <= 4 ? "🏆 천재적인 추리력!" : tries <= 7 ? "👍 훌륭해요!" : "😊 아슬아슬 성공!") + "</p>");
+  } else if (tries >= 10) {
+    endGame('<div class="big">😭 게임 오버! 정답은 ' + secret + "</div>");
+  }
+});
+$("#guess").addEventListener("keydown", function (e) { if (e.key === "Enter") $("#throw").click(); });
+$("#giveup").addEventListener("click", function () {
+  endGame('<div class="big">정답은 ' + secret + "이었어요!</div>");
+});
+newGame();
+</script>
+</body>
+</html>

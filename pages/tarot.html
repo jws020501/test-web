@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>타로 카드 뽑기 — 오늘의 타로 | 심심풀이랜드</title>
+<meta name="description" content="마음속으로 질문을 떠올리고 카드를 한 장 뽑아보세요. 22장의 메이저 아르카나가 오늘의 메시지를 전합니다.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>🃏 타로 카드 뽑기</h1>
+  <p class="lead">마음속으로 질문을 하나 떠올린 뒤, 끌리는 카드를 한 장 골라보세요.</p>
+  <div class="card center">
+    <div id="deck" class="chips" style="justify-content:center"></div>
+    <div class="result" id="out"></div>
+    <button class="btn secondary mt" id="reset" style="display:none">🔄 다시 뽑기</button>
+  </div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+const CARDS = [
+  ["0. 바보", "새로운 모험의 시작! 두려워 말고 첫발을 내디디세요."],
+  ["1. 마법사", "당신에겐 이미 필요한 능력이 다 있어요. 자신감을 가지세요."],
+  ["2. 여사제", "직감을 믿으세요. 답은 이미 마음속에 있습니다."],
+  ["3. 여황제", "풍요와 결실의 카드. 노력한 일이 무르익고 있어요."],
+  ["4. 황제", "주도권을 잡으세요. 체계와 계획이 성공을 부릅니다."],
+  ["5. 교황", "믿을 만한 조언자를 찾으세요. 전통적인 방법이 통합니다."],
+  ["6. 연인", "중요한 선택의 순간. 마음이 가는 쪽이 정답입니다."],
+  ["7. 전차", "속도를 내세요! 지금은 밀어붙일 때입니다."],
+  ["8. 힘", "부드러움이 강함을 이깁니다. 인내심을 가지세요."],
+  ["9. 은둔자", "혼자만의 시간이 필요해요. 내면의 소리에 집중하세요."],
+  ["10. 운명의 수레바퀴", "큰 변화가 다가옵니다. 흐름에 몸을 맡기세요."],
+  ["11. 정의", "공정한 결과가 나올 거예요. 균형을 지키세요."],
+  ["12. 매달린 사람", "관점을 바꾸면 답이 보여요. 잠시 멈춰도 괜찮아요."],
+  ["13. 죽음", "끝은 새로운 시작. 미련 없이 정리할 때입니다."],
+  ["14. 절제", "과유불급! 조화와 중용이 행운을 부릅니다."],
+  ["15. 악마", "나를 붙잡는 유혹이나 습관을 점검해보세요."],
+  ["16. 탑", "갑작스러운 변화가 있어도 무너진 자리에 더 단단한 것이 세워져요."],
+  ["17. 별", "희망의 카드! 소원을 빌기 좋은 날입니다."],
+  ["18. 달", "불안은 실체가 없어요. 확실해질 때까지 판단을 미루세요."],
+  ["19. 태양", "최고의 긍정 카드! 성공과 기쁨이 함께합니다."],
+  ["20. 심판", "과거의 노력이 보상받는 순간이 옵니다."],
+  ["21. 세계", "완성과 성취! 한 사이클이 아름답게 마무리됩니다."],
+];
+const deck = $("#deck");
+function renderDeck() {
+  deck.innerHTML = "";
+  $("#out").className = "result";
+  $("#reset").style.display = "none";
+  const order = shuffleArr(CARDS.map(function (_, i) { return i; }));
+  order.slice(0, 7).forEach(function (ci) {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.style.cursor = "pointer";
+    b.style.border = "none";
+    b.style.fontSize = "1.6rem";
+    b.textContent = "🂠";
+    b.addEventListener("click", function () { reveal(ci); });
+    deck.appendChild(b);
+  });
+}
+function reveal(ci) {
+  const card = CARDS[ci];
+  deck.innerHTML = "";
+  const out = $("#out");
+  out.className = "result show";
+  out.innerHTML =
+    '<div class="big">🃏 ' + card[0] + "</div>" +
+    '<p class="mt" style="font-size:1.05rem">' + card[1] + "</p>";
+  $("#reset").style.display = "inline-block";
+}
+$("#reset").addEventListener("click", renderDeck);
+renderDeck();
+</script>
+</body>
+</html>

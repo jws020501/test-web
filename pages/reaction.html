@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반응속도 테스트 — 당신의 반사신경은? | 심심풀이랜드</title>
+<meta name="description" content="빨간 화면이 초록으로 바뀌는 순간 클릭! 5회 평균으로 측정하는 반응속도 테스트.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>⚡ 반응속도 테스트</h1>
+  <p class="lead">빨간 화면이 <strong>초록색으로 바뀌는 순간</strong> 최대한 빨리 클릭하세요! 5회 평균으로 측정해요.</p>
+  <div class="card">
+    <div class="reaction-pad" id="pad">클릭해서 시작하기</div>
+    <div class="chips" id="records"></div>
+    <div class="result" id="out"></div>
+  </div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+const pad = $("#pad");
+let state = "idle"; // idle | wait | go
+let timer = null, startTime = 0;
+const records = [];
+const TRIALS = 5;
+
+function setPad(cls, text) { pad.className = "reaction-pad " + cls; pad.textContent = text; }
+
+pad.addEventListener("click", function () {
+  if (state === "idle") {
+    startTrial();
+  } else if (state === "wait") {
+    clearTimeout(timer);
+    setPad("", "🚨 너무 빨라요! 초록불을 기다리세요.\n클릭해서 재시도");
+    state = "idle";
+  } else if (state === "go") {
+    const ms = Math.round(performance.now() - startTime);
+    records.push(ms);
+    $("#records").innerHTML = records.map(function (r, i) {
+      return '<span class="chip">' + (i + 1) + "회: " + r + "ms</span>";
+    }).join("");
+    if (records.length >= TRIALS) finish();
+    else { setPad("", ms + "ms! 클릭해서 다음 (" + records.length + "/" + TRIALS + ")"); state = "idle"; }
+  }
+});
+
+function startTrial() {
+  state = "wait";
+  setPad("wait", "초록불을 기다리세요...");
+  timer = setTimeout(function () {
+    state = "go";
+    startTime = performance.now();
+    setPad("go", "지금 클릭!!");
+  }, 1200 + Math.random() * 2500);
+}
+
+function finish() {
+  state = "done";
+  const avg = Math.round(records.reduce(function (a, b) { return a + b; }, 0) / records.length);
+  let grade;
+  if (avg < 220) grade = "🐆 치타급! 프로게이머 해도 되겠어요";
+  else if (avg < 280) grade = "⚡ 매우 빠름! 상위권 반사신경";
+  else if (avg < 350) grade = "😊 평균 수준의 반응속도예요";
+  else grade = "🐢 조금 느긋한 편이네요. 연습하면 빨라져요!";
+  setPad("", "측정 완료!");
+  const out = $("#out");
+  out.className = "result show";
+  out.innerHTML =
+    '<div class="big">평균 ' + avg + "ms</div>" +
+    '<p class="center mt" style="font-weight:700">' + grade + "</p>" +
+    '<div class="center"><button class="btn" id="retry">🔄 다시 측정</button></div>';
+  $("#retry").addEventListener("click", function () {
+    records.length = 0;
+    $("#records").innerHTML = "";
+    out.className = "result";
+    state = "idle";
+    setPad("", "클릭해서 시작하기");
+  });
+}
+</script>
+</body>
+</html>

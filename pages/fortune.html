@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 운세 — 생년월일 무료 운세 | 심심풀이랜드</title>
+<meta name="description" content="생년월일을 입력하면 오늘의 총운, 금전운, 애정운, 행운의 색과 숫자를 알려드립니다.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>🔮 오늘의 운세</h1>
+  <p class="lead">생년월일을 입력하면 <strong>오늘의 총운·금전운·애정운</strong>과 행운의 아이템을 알려드려요. 매일 바뀌니 아침마다 확인해보세요!</p>
+  <div class="card">
+    <label for="birth">생년월일</label>
+    <input type="date" id="birth">
+    <button class="btn" id="calc">운세 보기</button>
+    <div class="result" id="out"></div>
+  </div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+const TOTAL = [
+  "막혔던 일이 뻥 뚫리는 하루! 미뤄둔 일을 오늘 처리하세요.",
+  "귀인이 나타나는 날. 오늘 만나는 사람에게 친절하세요.",
+  "작은 실수가 있을 수 있어요. 서두르지 말고 두 번 확인!",
+  "노력한 만큼 결과가 따라오는 정직한 하루입니다.",
+  "예상치 못한 좋은 소식이 들려올 수 있어요.",
+  "휴식이 필요한 날. 무리한 약속은 잠시 미루세요.",
+  "새로운 시작에 최적의 날! 오늘 시작하면 오래갑니다.",
+  "주변의 조언에 귀 기울이면 큰 도움을 얻어요.",
+];
+const MONEY = [
+  "지갑이 두둑해질 조짐! 다만 충동구매는 금물.",
+  "작은 지출이 모여 커질 수 있으니 가계부를 확인하세요.",
+  "투자보다는 저축이 어울리는 날입니다.",
+  "뜻밖의 공돈이 생길 수 있는 날이에요.",
+  "돈 거래·보증은 오늘만큼은 피하세요.",
+];
+const LOVE = [
+  "솔로라면 설레는 만남의 기운이! 커플은 다툼 주의.",
+  "진심을 표현하면 관계가 한 단계 깊어져요.",
+  "상대방의 말투에 숨은 마음을 읽어보세요.",
+  "오래된 인연에게서 연락이 올 수 있어요.",
+  "혼자만의 시간이 오히려 매력을 키워주는 날.",
+];
+const COLORS = ["빨강", "파랑", "초록", "노랑", "보라", "하늘색", "분홍", "검정", "흰색", "주황"];
+const ITEMS = ["텀블러", "이어폰", "손수건", "동전", "볼펜", "립밤", "열쇠고리", "책 한 권", "우산", "사탕"];
+
+function seededRand(seed) {
+  return function () {
+    seed = (seed * 9301 + 49297) % 233280;
+    return seed / 233280;
+  };
+}
+$("#calc").addEventListener("click", function () {
+  const v = $("#birth").value;
+  if (!v) { alert("생년월일을 선택해주세요!"); return; }
+  const today = new Date();
+  const dateKey = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+  const birthKey = parseInt(v.replace(/-/g, ""), 10);
+  const rand = seededRand(dateKey + birthKey * 7);
+  const score = Math.floor(rand() * 41) + 60; // 60~100점
+  const stars = "★".repeat(Math.ceil(score / 20)) + "☆".repeat(5 - Math.ceil(score / 20));
+  const out = $("#out");
+  out.className = "result show";
+  out.innerHTML =
+    '<div class="big">오늘의 운세 ' + score + "점 " + stars + "</div>" +
+    "<table>" +
+    "<tr><th>총운</th><td>" + TOTAL[Math.floor(rand() * TOTAL.length)] + "</td></tr>" +
+    "<tr><th>금전운</th><td>" + MONEY[Math.floor(rand() * MONEY.length)] + "</td></tr>" +
+    "<tr><th>애정운</th><td>" + LOVE[Math.floor(rand() * LOVE.length)] + "</td></tr>" +
+    "<tr><th>행운의 색</th><td>" + COLORS[Math.floor(rand() * COLORS.length)] + "</td></tr>" +
+    "<tr><th>행운의 숫자</th><td>" + (Math.floor(rand() * 45) + 1) + "</td></tr>" +
+    "<tr><th>행운의 아이템</th><td>" + ITEMS[Math.floor(rand() * ITEMS.length)] + "</td></tr>" +
+    "</table>" +
+    '<p class="muted mt">같은 생년월일은 하루 동안 같은 운세가 나와요. 내일 또 확인해보세요! (재미로 봐주세요 😊)</p>';
+});
+</script>
+</body>
+</html>

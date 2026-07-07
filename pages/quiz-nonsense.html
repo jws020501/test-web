@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>넌센스 퀴즈 10문제 — 뇌를 말랑하게! | 심심풀이랜드</title>
+<meta name="description" content="빵 터지는 넌센스 퀴즈 10문제! 고정관념을 버려야 풀 수 있어요.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>😜 넌센스 퀴즈</h1>
+  <p class="lead">고정관념을 버려야 풀리는 넌센스 10문제! 친구에게도 내보세요.</p>
+  <div class="card" id="quiz"></div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+initQuiz($("#quiz"), [
+  { q: "세상에서 가장 뜨거운 과일은?", choices: ["파인애플", "천도복숭아", "용과", "핫바나나"], answer: 1, note: "천도(千度)복숭아!" },
+  { q: "왕이 넘어지면?", choices: ["킹콩", "킹받네", "쿵킹", "폴링킹"], answer: 0, note: "킹(King)+쿵 = 킹콩!" },
+  { q: "소가 웃는 소리는?", choices: ["음머하하", "우하하", "소하하", "무소음"], answer: 1, note: "우(牛)하하!" },
+  { q: "바나나가 웃으면?", choices: ["바나나킥", "바나나우유", "바나나빵", "바나나킥킥"], answer: 0 },
+  { q: "세상에서 가장 가난한 왕은?", choices: ["거지왕", "최저임금", "티끌왕", "임금님"], answer: 3, note: "'임금'님이니까요!" },
+  { q: "오리를 생으로 먹으면?", choices: ["회오리", "날오리", "생오리", "덜오리"], answer: 0, note: "회(膾)+오리 = 회오리!" },
+  { q: "신발이 화나면?", choices: ["신경질", "슈발", "발끈", "신발끈"], answer: 2, note: "'발끈'한다!" },
+  { q: "세상에서 가장 빠른 닭은?", choices: ["후다닭", "치킨런", "총알닭", "번개닭"], answer: 0, note: "후다닥 → 후다닭!" },
+  { q: "돌잔치를 영어로 하면?", choices: ["First Party", "Rock Festival", "Stone Day", "Baby Day"], answer: 1, note: "돌(Rock) 잔치(Festival)!" },
+  { q: "고래가 되고 싶은 새우는?", choices: ["대하", "꿈새우", "마른새우", "왕새우"], answer: 0, note: "대하(大蝦)! 크게 되고 싶으니까요." },
+]);
+</script>
+</body>
+</html>

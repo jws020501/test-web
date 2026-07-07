@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세계 수도 퀴즈 10문제 | 심심풀이랜드</title>
+<meta name="description" content="나라 이름을 보고 수도를 맞혀보세요! 세계지리 상식 레벨 테스트.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>🌍 세계 수도 퀴즈</h1>
+  <p class="lead">나라 이름을 보고 수도를 맞혀보세요. 은근히 헷갈리는 문제들만 모았어요!</p>
+  <div class="card" id="quiz"></div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+initQuiz($("#quiz"), [
+  { q: "호주(오스트레일리아)의 수도는?", choices: ["시드니", "멜버른", "캔버라", "브리즈번"], answer: 2, note: "시드니가 아니라 캔버라! 가장 많이 틀리는 문제예요." },
+  { q: "캐나다의 수도는?", choices: ["토론토", "밴쿠버", "몬트리올", "오타와"], answer: 3, note: "최대 도시는 토론토지만 수도는 오타와예요." },
+  { q: "튀르키예(터키)의 수도는?", choices: ["이스탄불", "앙카라", "이즈미르", "안탈리아"], answer: 1, note: "이스탄불이 아니라 앙카라!" },
+  { q: "브라질의 수도는?", choices: ["리우데자네이루", "상파울루", "브라질리아", "살바도르"], answer: 2, note: "계획도시 브라질리아가 수도예요." },
+  { q: "스위스의 수도는?", choices: ["취리히", "제네바", "베른", "바젤"], answer: 2 },
+  { q: "미국의 수도는?", choices: ["뉴욕", "워싱턴 D.C.", "로스앤젤레스", "시카고"], answer: 1 },
+  { q: "뉴질랜드의 수도는?", choices: ["오클랜드", "웰링턴", "크라이스트처치", "퀸스타운"], answer: 1, note: "최대 도시 오클랜드가 아니라 웰링턴!" },
+  { q: "베트남의 수도는?", choices: ["호치민", "하노이", "다낭", "후에"], answer: 1 },
+  { q: "이집트의 수도는?", choices: ["알렉산드리아", "기자", "카이로", "룩소르"], answer: 2 },
+  { q: "남아프리카공화국의 행정 수도는?", choices: ["요하네스버그", "케이프타운", "프리토리아", "더반"], answer: 2, note: "남아공은 수도가 3개! 행정은 프리토리아, 입법은 케이프타운, 사법은 블룸폰테인." },
+]);
+</script>
+</body>
+</html>
