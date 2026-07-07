@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로또 번호 생성기 — 행운의 번호 뽑기 | 심심풀이랜드</title>
+<meta name="description" content="버튼 하나로 로또 6/45 번호 5게임을 자동 생성! 오늘의 행운 번호를 받아보세요.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>🍀 로또 번호 생성기</h1>
+  <p class="lead">버튼을 누르면 <strong>로또 6/45 번호 5게임</strong>이 자동으로 생성돼요. 오늘의 행운을 시험해보세요!</p>
+  <div class="card center">
+    <button class="btn accent" id="gen">🎰 행운의 번호 뽑기</button>
+    <div id="games" class="mt"></div>
+  </div>
+  <div class="card muted">
+    번호별 색상은 실제 로또 공 색상 규칙(1~10 노랑, 11~20 파랑, 21~30 빨강, 31~40 회색, 41~45 초록)을 따랐어요. 재미로만 즐겨주세요!
+  </div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+function ballColor(n) {
+  if (n <= 10) return "#fbc400";
+  if (n <= 20) return "#69c8f2";
+  if (n <= 30) return "#ff7272";
+  if (n <= 40) return "#aaaaaa";
+  return "#b0d840";
+}
+function oneGame() {
+  const nums = [];
+  while (nums.length < 6) {
+    const n = Math.floor(Math.random() * 45) + 1;
+    if (nums.indexOf(n) === -1) nums.push(n);
+  }
+  return nums.sort(function (a, b) { return a - b; });
+}
+$("#gen").addEventListener("click", function () {
+  const box = $("#games");
+  box.innerHTML = "";
+  const labels = ["A", "B", "C", "D", "E"];
+  labels.forEach(function (label, gi) {
+    setTimeout(function () {
+      const nums = oneGame();
+      const row = document.createElement("div");
+      row.style.margin = "8px 0";
+      row.innerHTML =
+        '<span class="tag">' + label + "게임</span> " +
+        nums.map(function (n) {
+          return '<span class="ball" style="background:' + ballColor(n) + '">' + n + "</span>";
+        }).join("");
+      box.appendChild(row);
+    }, gi * 350);
+  });
+});
+</script>
+</body>
+</html>

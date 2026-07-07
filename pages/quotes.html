@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>랜덤 명언 뽑기 — 오늘의 명언 | 심심풀이랜드</title>
+<meta name="description" content="버튼 하나로 만나는 오늘의 명언. 동기부여가 필요할 때 한 장씩 뽑아보세요.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>💬 랜덤 명언 뽑기</h1>
+  <p class="lead">동기부여가 필요한 순간, 버튼을 눌러 명언 한 스푼을 받아가세요.</p>
+  <div class="card center">
+    <div class="big-display" id="quote" style="font-size:1.2rem;line-height:1.8">버튼을 눌러 명언을 뽑아보세요 ✨</div>
+    <p class="muted" id="author"></p>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn" id="draw">✨ 명언 뽑기</button>
+      <button class="btn secondary" id="copy">📋 복사하기</button>
+    </div>
+  </div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+const QUOTES = [
+  ["성공은 넘어지는 횟수보다 한 번 더 일어나는 것이다.", "올리버 골드스미스"],
+  ["할 수 있다고 믿는 사람은 결국 그렇게 된다.", "샤를 드골"],
+  ["가장 큰 위험은 위험 없는 삶이다.", "스티븐 코비"],
+  ["행동은 모든 성공의 기본 열쇠다.", "파블로 피카소"],
+  ["늦었다고 생각할 때가 가장 빠른 때이다.", "속담"],
+  ["천 리 길도 한 걸음부터.", "노자"],
+  ["기회는 준비된 자에게 온다.", "루이 파스퇴르"],
+  ["어제로부터 배우고, 오늘을 살며, 내일을 꿈꿔라.", "알베르트 아인슈타인"],
+  ["삶이 있는 한 희망은 있다.", "키케로"],
+  ["최고의 복수는 압도적인 성공이다.", "프랭크 시나트라"],
+  ["시작이 반이다.", "아리스토텔레스"],
+  ["넘어진 것이 아니라 배운 것이다.", "미상"],
+  ["오늘 할 수 있는 일을 내일로 미루지 마라.", "벤저민 프랭클린"],
+  ["당신이 할 수 있는 가장 큰 모험은 당신이 꿈꾸는 삶을 사는 것이다.", "오프라 윈프리"],
+  ["포기하지 않으면 실패는 없다.", "미상"],
+  ["습관이 바뀌면 인생이 바뀐다.", "윌리엄 제임스"],
+  ["느리더라도 멈추지 않는 한 괜찮다.", "공자"],
+  ["매일 조금씩이 결국 큰 차이를 만든다.", "미상"],
+];
+let cur = null;
+$("#draw").addEventListener("click", function () {
+  const q = pick(QUOTES.filter(function (x) { return x !== cur; }));
+  cur = q;
+  $("#quote").textContent = "“" + q[0] + "”";
+  $("#author").textContent = "— " + q[1];
+});
+$("#copy").addEventListener("click", function () {
+  if (!cur) { alert("먼저 명언을 뽑아주세요!"); return; }
+  navigator.clipboard.writeText("“" + cur[0] + "” — " + cur[1]).then(function () {
+    alert("복사되었습니다!");
+  });
+});
+</script>
+</body>
+</html>

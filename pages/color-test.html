@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>색상 구별 능력 테스트 — 다른 색을 찾아라! | 심심풀이랜드</title>
+<meta name="description" content="점점 어려워지는 색 구별 게임! 미묘하게 다른 색 하나를 찾아 당신의 색감 레벨을 측정하세요.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>🎨 색상 구별 능력 테스트</h1>
+  <p class="lead">여러 칸 중 <strong>미묘하게 색이 다른 한 칸</strong>을 찾아 클릭하세요. 레벨이 오를수록 어려워져요. 목숨은 3개!</p>
+  <div class="card">
+    <div class="quiz-meta"><span id="level">레벨 1</span><span id="lives">❤️❤️❤️</span></div>
+    <div id="board" style="display:grid;gap:8px"></div>
+    <div class="result" id="out"></div>
+  </div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+let level = 1, lives = 3;
+const board = $("#board");
+function hsl(h, s, l) { return "hsl(" + h + "," + s + "%," + l + "%)"; }
+function render() {
+  $("#level").textContent = "레벨 " + level;
+  $("#lives").textContent = "❤️".repeat(lives) + "🖤".repeat(3 - lives);
+  const size = Math.min(2 + Math.ceil(level / 2), 8);
+  const total = size * size;
+  const target = Math.floor(Math.random() * total);
+  const h = Math.floor(Math.random() * 360);
+  const s = 60 + Math.floor(Math.random() * 30);
+  const l = 40 + Math.floor(Math.random() * 25);
+  const diff = Math.max(18 - level * 1.4, 3);
+  const l2 = l + (l > 52 ? -diff : diff);
+  board.style.gridTemplateColumns = "repeat(" + size + ", 1fr)";
+  board.innerHTML = "";
+  for (let i = 0; i < total; i++) {
+    const cell = document.createElement("button");
+    cell.style.cssText = "aspect-ratio:1;border:none;border-radius:8px;cursor:pointer;background:" +
+      (i === target ? hsl(h, s, l2) : hsl(h, s, l));
+    cell.addEventListener("click", function () {
+      if (i === target) { level++; render(); }
+      else {
+        lives--;
+        if (lives <= 0) gameOver();
+        else render();
+      }
+    });
+    board.appendChild(cell);
+  }
+}
+function gameOver() {
+  board.innerHTML = "";
+  let grade;
+  if (level >= 15) grade = "🦅 독수리의 눈! 상위 1% 색감";
+  else if (level >= 11) grade = "👁️ 디자이너급 색감이에요!";
+  else if (level >= 7) grade = "😎 평균 이상의 좋은 색감!";
+  else grade = "🙂 평범한 색감이에요. 다시 도전!";
+  const out = $("#out");
+  out.className = "result show";
+  out.innerHTML =
+    '<div class="big">최종 레벨 ' + level + "</div>" +
+    '<p class="center mt" style="font-weight:700">' + grade + "</p>" +
+    '<div class="center"><button class="btn" id="retry">🔄 다시 도전</button></div>';
+  $("#retry").addEventListener("click", function () {
+    level = 1; lives = 3;
+    out.className = "result";
+    render();
+  });
+}
+render();
+</script>
+</body>
+</html>

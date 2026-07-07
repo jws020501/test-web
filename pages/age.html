@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만 나이 계산기 | 심심풀이랜드</title>
+<meta name="description" content="생년월일을 입력하면 만 나이, 연 나이, 다음 생일까지 남은 날을 계산해드립니다.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>🎂 만 나이 계산기</h1>
+  <p class="lead">생년월일만 입력하면 <strong>만 나이</strong>와 <strong>연 나이</strong>, 다음 생일까지 남은 날짜를 알려드려요.</p>
+  <div class="card">
+    <label for="birth">생년월일</label>
+    <input type="date" id="birth">
+    <button class="btn" id="calc">계산하기</button>
+    <div class="result" id="out"></div>
+  </div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+$("#calc").addEventListener("click", function () {
+  const v = $("#birth").value;
+  if (!v) { alert("생년월일을 선택해주세요!"); return; }
+  const birth = new Date(v + "T00:00:00");
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  if (birth > today) { alert("미래 날짜는 계산할 수 없어요!"); return; }
+  let age = today.getFullYear() - birth.getFullYear();
+  const beforeBirthday =
+    today.getMonth() < birth.getMonth() ||
+    (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate());
+  if (beforeBirthday) age--;
+  const yearAge = today.getFullYear() - birth.getFullYear();
+  let nextBday = new Date(today.getFullYear(), birth.getMonth(), birth.getDate());
+  if (nextBday <= today) nextBday = new Date(today.getFullYear() + 1, birth.getMonth(), birth.getDate());
+  const daysToBday = Math.round((nextBday - today) / 86400000);
+  const lived = Math.floor((today - birth) / 86400000);
+  const out = $("#out");
+  out.className = "result show";
+  out.innerHTML =
+    '<div class="big">만 ' + age + "세</div>" +
+    "<table>" +
+    "<tr><td>연 나이 (올해 - 태어난 해)</td><td><strong>" + yearAge + "세</strong></td></tr>" +
+    "<tr><td>다음 생일까지</td><td><strong>" + daysToBday + "일</strong> 🎉</td></tr>" +
+    "<tr><td>지금까지 살아온 날</td><td><strong>" + comma(lived) + "일</strong></td></tr>" +
+    "</table>";
+});
+</script>
+</body>
+</html>

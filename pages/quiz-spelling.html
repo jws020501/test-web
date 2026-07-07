@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>맞춤법 퀴즈 10문제 — 헷갈리는 한글 맞춤법 | 심심풀이랜드</title>
+<meta name="description" content="'되'와 '돼', '왠지'와 '웬지'... 한국인도 틀리는 맞춤법 10문제에 도전하세요!">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>✏️ 맞춤법 퀴즈</h1>
+  <p class="lead">한국인도 자주 틀리는 맞춤법 10문제! 올바른 표현을 골라보세요.</p>
+  <div class="card" id="quiz"></div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+initQuiz($("#quiz"), [
+  { q: "올바른 표현은? — 오늘따라 기분이 이상해.", choices: ["왠지", "웬지"], answer: 0, note: "'왠지'는 '왜인지'의 준말이라 '왠'이 맞아요. 그 외엔 대부분 '웬'(웬일, 웬만하면)." },
+  { q: "올바른 표현은? — 이 일은 내일까지 끝내야 ___.", choices: ["되", "돼"], answer: 1, note: "'돼'는 '되어'의 준말. '되어'로 바꿔 말이 되면 '돼'가 맞아요." },
+  { q: "올바른 표현은? — 시험에 합격하길 ___.", choices: ["바래", "바라"], answer: 1, note: "기본형이 '바라다'이므로 '바라'가 맞아요. '바래다'는 색이 변한다는 뜻." },
+  { q: "올바른 표현은? — 약속 시간에 ___ 않게 서둘러.", choices: ["늦지", "늣지"], answer: 0 },
+  { q: "올바른 표현은? — 문제의 정답을 ___.", choices: ["맞히다", "맞추다"], answer: 0, note: "정답은 '맞히다', 퍼즐 조각이나 줄은 '맞추다'." },
+  { q: "올바른 표현은? — 살이 많이 빠져서 바지가 ___.", choices: ["헐렁하다", "헐렝하다"], answer: 0 },
+  { q: "올바른 표현은? — 몇 ___이나 걸렸어?", choices: ["일", "칠"], answer: 0, note: "'며칠'이 표준어지만 '몇 일'로 띄어 쓰는 것은 틀린 표기예요. 항상 '며칠'!" },
+  { q: "올바른 표현은? — 오랜만에 만난 친구가 ___ 반가웠다.", choices: ["어찌나", "어지나"], answer: 0 },
+  { q: "올바른 표현은? — 그는 고개를 ___.", choices: ["끄덕였다", "끄떡였다"], answer: 0, note: "고개는 '끄덕이다'. '끄떡없다'는 문제없다는 뜻으로 따로 있어요." },
+  { q: "올바른 표현은? — 실력이 점점 ___.", choices: ["늘다", "느리다"], answer: 0, note: "실력은 '늘다'(늘었다). '느리다'는 속도가 느린 것." },
+]);
+</script>
+</body>
+</html>

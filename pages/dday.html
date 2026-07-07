@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디데이(D-Day) 계산기 | 심심풀이랜드</title>
+<meta name="description" content="시험, 기념일, 여행까지 남은 날짜를 계산하는 디데이 계산기. 100일, 1000일 기념일도 자동 계산!">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>📅 디데이 계산기</h1>
+  <p class="lead">목표 날짜까지 며칠 남았는지, 시작일로부터 며칠째인지 계산해드려요. 100일·1000일 기념일도 자동으로!</p>
+  <div class="card">
+    <label for="target">기준 날짜</label>
+    <input type="date" id="target">
+    <button class="btn" id="calc">계산하기</button>
+    <div class="result" id="out"></div>
+  </div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+function fmt(d) {
+  return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+}
+$("#calc").addEventListener("click", function () {
+  const v = $("#target").value;
+  if (!v) { alert("날짜를 선택해주세요!"); return; }
+  const target = new Date(v + "T00:00:00");
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const diff = Math.round((target - today) / 86400000);
+  let head;
+  if (diff > 0) head = "D-" + diff;
+  else if (diff === 0) head = "🎉 오늘이 바로 그날! (D-Day)";
+  else head = "D+" + Math.abs(diff) + " (지난 지 " + Math.abs(diff) + "일)";
+  let rows = "";
+  [100, 200, 300, 365, 500, 1000].forEach(function (n) {
+    const d = new Date(target); d.setDate(d.getDate() + n - 1); // 시작일 = 1일째
+    rows += "<tr><td>" + n + "일째 되는 날</td><td><strong>" + fmt(d) + "</strong></td></tr>";
+  });
+  const out = $("#out");
+  out.className = "result show";
+  out.innerHTML =
+    '<div class="big">' + head + "</div>" +
+    '<p class="muted mt">기준일을 1일째로 계산한 기념일 목록:</p>' +
+    "<table>" + rows + "</table>";
+});
+</script>
+</body>
+</html>

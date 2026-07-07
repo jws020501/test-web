@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가위바위보 대전 — 연승 기록 도전 | 심심풀이랜드</title>
+<meta name="description" content="컴퓨터와 가위바위보 대결! 최고 연승 기록에 도전하세요.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>✊ 가위바위보 대전</h1>
+  <p class="lead">컴퓨터와 가위바위보 한판! <strong>연승 기록</strong>은 이 브라우저에 저장돼요. 최고 기록에 도전하세요.</p>
+  <div class="card center">
+    <div class="chips" style="justify-content:center">
+      <span class="chip">현재 연승: <span id="streak">0</span></span>
+      <span class="chip">최고 연승: <span id="best">0</span> 🏆</span>
+      <span class="chip" id="record">0승 0무 0패</span>
+    </div>
+    <div class="big-display" id="stage">아래 버튼으로 승부!</div>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn" data-m="0" style="font-size:1.6rem">✌️</button>
+      <button class="btn" data-m="1" style="font-size:1.6rem">✊</button>
+      <button class="btn" data-m="2" style="font-size:1.6rem">🖐️</button>
+    </div>
+  </div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+const HANDS = ["✌️ 가위", "✊ 바위", "🖐️ 보"];
+let streak = 0, w = 0, d = 0, l = 0;
+let best = parseInt(localStorage.getItem("rpsBest") || "0", 10);
+$("#best").textContent = best;
+document.querySelectorAll("[data-m]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    const me = parseInt(btn.dataset.m, 10);
+    const com = Math.floor(Math.random() * 3);
+    let msg;
+    if (me === com) { d++; msg = "🤝 비겼다!"; }
+    else if ((me + 2) % 3 === com) {
+      w++; streak++;
+      if (streak > best) { best = streak; localStorage.setItem("rpsBest", best); }
+      msg = "🎉 승리! (" + streak + "연승)";
+    } else { l++; streak = 0; msg = "😭 패배..."; }
+    $("#stage").innerHTML =
+      "나: " + HANDS[me] + " &nbsp;vs&nbsp; 컴퓨터: " + HANDS[com] +
+      '<br><span style="font-size:1.4rem">' + msg + "</span>";
+    $("#streak").textContent = streak;
+    $("#best").textContent = best;
+    $("#record").textContent = w + "승 " + d + "무 " + l + "패";
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전역일 계산기 — 군대 남은 복무일 | 심심풀이랜드</title>
+<meta name="description" content="입대일과 군종을 선택하면 전역 예정일과 남은 복무일, 복무 진행률을 계산해드립니다.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>🎖️ 전역일 계산기</h1>
+  <p class="lead">입대일과 군종만 고르면 <strong>전역 예정일</strong>과 복무 진행률을 알려드려요.</p>
+  <div class="card">
+    <label for="enlist">입대일</label>
+    <input type="date" id="enlist">
+    <label for="branch">군종</label>
+    <select id="branch">
+      <option value="18">육군·해병대 (18개월)</option>
+      <option value="20">해군 (20개월)</option>
+      <option value="21">공군 (21개월)</option>
+      <option value="21s">사회복무요원 (21개월)</option>
+    </select>
+    <button class="btn" id="calc">계산하기</button>
+    <div class="result" id="out"></div>
+  </div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+$("#calc").addEventListener("click", function () {
+  const v = $("#enlist").value;
+  if (!v) { alert("입대일을 선택해주세요!"); return; }
+  const months = parseInt($("#branch").value, 10);
+  const enlist = new Date(v + "T00:00:00");
+  const discharge = new Date(enlist);
+  discharge.setMonth(discharge.getMonth() + months);
+  discharge.setDate(discharge.getDate() - 1);
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const totalDays = Math.round((discharge - enlist) / 86400000) + 1;
+  const served = Math.min(Math.max(Math.round((today - enlist) / 86400000) + 1, 0), totalDays);
+  const left = Math.max(Math.round((discharge - today) / 86400000), 0);
+  const pct = Math.min(Math.max((served / totalDays) * 100, 0), 100);
+  const out = $("#out");
+  out.className = "result show";
+  let head;
+  if (today < enlist) head = "입대까지 " + Math.round((enlist - today) / 86400000) + "일 남음";
+  else if (left === 0) head = "🎉 전역을 축하합니다!";
+  else head = "전역까지 D-" + left;
+  out.innerHTML =
+    '<div class="big">' + head + "</div>" +
+    "<table>" +
+    "<tr><td>전역 예정일</td><td><strong>" + discharge.getFullYear() + "년 " + (discharge.getMonth() + 1) + "월 " + discharge.getDate() + "일</strong></td></tr>" +
+    "<tr><td>복무 진행률</td><td><strong>" + pct.toFixed(1) + "%</strong></td></tr>" +
+    "</table>" +
+    '<div class="progress mt"><div style="width:' + pct + '%"></div></div>';
+});
+</script>
+</body>
+</html>

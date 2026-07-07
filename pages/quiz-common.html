@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상식 퀴즈 10문제 — 당신의 상식 레벨은? | 심심풀이랜드</title>
+<meta name="description" content="역사, 과학, 문화를 아우르는 국민 상식 퀴즈 10문제! 만점에 도전해보세요.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>📚 상식 퀴즈</h1>
+  <p class="lead">역사·과학·문화 상식 10문제! 문제 순서는 매번 섞여요. 만점에 도전해보세요.</p>
+  <div class="card" id="quiz"></div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+initQuiz($("#quiz"), [
+  { q: "대한민국에서 가장 긴 강은?", choices: ["한강", "낙동강", "금강", "섬진강"], answer: 1, note: "낙동강은 약 510km로 남한에서 가장 긴 강이에요." },
+  { q: "훈민정음을 창제한 조선의 왕은?", choices: ["태종", "세종", "성종", "정조"], answer: 1, note: "세종대왕이 1443년에 창제했어요." },
+  { q: "물의 화학식은?", choices: ["CO2", "O2", "H2O", "NaCl"], answer: 2 },
+  { q: "태양계에서 가장 큰 행성은?", choices: ["토성", "목성", "천왕성", "해왕성"], answer: 1, note: "목성은 지구의 약 11배 크기예요." },
+  { q: "올림픽은 몇 년마다 열릴까요?", choices: ["2년", "3년", "4년", "5년"], answer: 2 },
+  { q: "'모나리자'를 그린 화가는?", choices: ["미켈란젤로", "레오나르도 다빈치", "라파엘로", "고흐"], answer: 1 },
+  { q: "인체에서 가장 큰 장기는?", choices: ["심장", "간", "피부", "폐"], answer: 2, note: "피부도 장기랍니다! 성인 기준 무게가 3~4kg이나 돼요." },
+  { q: "빛의 속도는 초당 약 몇 km일까요?", choices: ["3만 km", "30만 km", "300만 km", "3000만 km"], answer: 1 },
+  { q: "세계에서 가장 넓은 나라는?", choices: ["중국", "미국", "캐나다", "러시아"], answer: 3 },
+  { q: "조선왕조는 몇 년 동안 지속됐을까요?", choices: ["약 300년", "약 400년", "약 500년", "약 600년"], answer: 2, note: "1392년부터 1910년까지 약 518년이에요." },
+]);
+</script>
+</body>
+</html>

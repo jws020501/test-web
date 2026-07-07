@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글자수 세기 — 공백 포함/제외 | 심심풀이랜드</title>
+<meta name="description" content="자기소개서, 리포트 글자수를 실시간으로 세어드립니다. 공백 포함·제외, 단어 수, 원고지 매수까지!">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>🔤 글자수 세기</h1>
+  <p class="lead">자소서·리포트 쓸 때 필수! 입력하는 즉시 글자수를 세어드려요.</p>
+  <div class="card">
+    <textarea id="text" rows="8" placeholder="여기에 글을 입력하거나 붙여넣으세요..."></textarea>
+    <div class="chips">
+      <span class="chip">공백 포함: <span id="withSpace">0</span>자</span>
+      <span class="chip">공백 제외: <span id="noSpace">0</span>자</span>
+      <span class="chip">단어 수: <span id="words">0</span>개</span>
+      <span class="chip">줄 수: <span id="lines">0</span>줄</span>
+      <span class="chip">원고지: <span id="pages">0</span>매</span>
+      <span class="chip">바이트(UTF-8): <span id="bytes">0</span>B</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn secondary" id="clear">전체 지우기</button>
+    </div>
+  </div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+const ta = $("#text");
+function update() {
+  const t = ta.value;
+  const noSpace = t.replace(/\s/g, "");
+  $("#withSpace").textContent = comma(t.length);
+  $("#noSpace").textContent = comma(noSpace.length);
+  $("#words").textContent = comma(t.trim() ? t.trim().split(/\s+/).length : 0);
+  $("#lines").textContent = comma(t ? t.split("\n").length : 0);
+  $("#pages").textContent = (t.length / 200).toFixed(1);
+  $("#bytes").textContent = comma(new Blob([t]).size);
+}
+ta.addEventListener("input", update);
+$("#clear").addEventListener("click", function () { ta.value = ""; update(); ta.focus(); });
+update();
+</script>
+</body>
+</html>

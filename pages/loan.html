@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대출 이자 계산기 — 원리금균등 상환 | 심심풀이랜드</title>
+<meta name="description" content="대출 금액, 금리, 기간을 입력하면 매달 갚을 원리금균등 상환액과 총 이자를 계산해드립니다.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>🏦 대출 이자 계산기</h1>
+  <p class="lead">대출금·연이율·기간을 입력하면 <strong>매달 갚을 금액(원리금균등)</strong>과 총 이자를 알려드려요.</p>
+  <div class="card">
+    <label for="amount">대출 금액 (만원)</label>
+    <input type="number" id="amount" placeholder="예: 30000 (3억)" min="0">
+    <label for="rate">연 이자율 (%)</label>
+    <input type="number" id="rate" placeholder="예: 4.5" step="0.01" min="0">
+    <label for="years">상환 기간 (년)</label>
+    <input type="number" id="years" placeholder="예: 30" min="1">
+    <button class="btn" id="calc">계산하기</button>
+    <div class="result" id="out"></div>
+  </div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+$("#calc").addEventListener("click", function () {
+  const P = parseFloat($("#amount").value) * 10000;
+  const yearRate = parseFloat($("#rate").value);
+  const years = parseFloat($("#years").value);
+  if (!P || isNaN(yearRate) || !years) { alert("모든 값을 입력해주세요!"); return; }
+  const n = years * 12;
+  const r = yearRate / 100 / 12;
+  const monthly = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  const total = monthly * n;
+  const interest = total - P;
+  const out = $("#out");
+  out.className = "result show";
+  out.innerHTML =
+    '<div class="big">월 상환액 ' + comma(monthly) + "원</div>" +
+    "<table>" +
+    "<tr><td>총 상환액</td><td><strong>" + comma(total) + "원</strong></td></tr>" +
+    "<tr><td>총 이자</td><td><strong style=\"color:var(--bad)\">" + comma(interest) + "원</strong></td></tr>" +
+    "<tr><td>상환 횟수</td><td>" + n + "회</td></tr>" +
+    "</table>" +
+    '<p class="muted mt">중도상환·변동금리는 반영되지 않은 단순 계산입니다.</p>';
+});
+</script>
+</body>
+</html>

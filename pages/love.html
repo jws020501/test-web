@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연애 스타일 테스트 — 나의 연애 유형은? | 심심풀이랜드</title>
+<meta name="description" content="8가지 질문으로 알아보는 나의 연애 스타일! 불도저형, 츤데레형, 해바라기형... 나는 어떤 유형일까?">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>💘 연애 스타일 테스트</h1>
+  <p class="lead">8가지 상황 질문에 답하면 나의 연애 유형을 알려드려요. 친구·연인과 함께 해보세요!</p>
+  <div class="card" id="quiz"></div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+// 각 선택지: [텍스트, 유형키] — A:불도저 B:츤데레 C:해바라기 D:자유영혼
+const QS = [
+  ["마음에 드는 사람이 생기면?", [["바로 표현한다. 직진!", "A"], ["관심 없는 척하며 주변을 맴돈다", "B"], ["오래 지켜보며 마음을 키운다", "C"], ["인연이면 어떻게든 되겠지~", "D"]]],
+  ["연인에게 서운한 일이 생기면?", [["그 자리에서 바로 말한다", "A"], ["티는 안 내지만 말투가 차가워진다", "B"], ["참았다가 나중에 조심스럽게 얘기한다", "C"], ["하루 자고 나면 잊는다", "D"]]],
+  ["이상적인 데이트는?", [["계획 꽉 채운 하루 코스", "A"], ["집에서 같이 뒹굴뒹굴", "B"], ["상대가 좋아하는 곳 어디든", "C"], ["즉흥 무계획 여행", "D"]]],
+  ["연락 스타일은?", [["아침 인사부터 굿나잇까지 풀타임", "A"], ["필요할 때만, 대신 만나면 잘해줌", "B"], ["상대의 답장 속도에 맞춘다", "C"], ["연락은 자유롭게, 서로 믿으면 되지", "D"]]],
+  ["기념일에 나는?", [["몇 주 전부터 서프라이즈 준비", "A"], ["챙기긴 하는데 생색은 안 낸다", "B"], ["상대가 원하는 걸 미리 물어본다", "C"], ["날짜를... 깜빡할 때가 있다", "D"]]],
+  ["연인의 친구 모임에 초대받으면?", [["당연히 가서 분위기 접수", "A"], ["가긴 가는데 조용히 있는다", "B"], ["연인이 편하도록 최선을 다한다", "C"], ["연인끼리의 시간도 존중! 안 가도 OK", "D"]]],
+  ["싸우고 난 뒤 나는?", [["먼저 연락해서 바로 푼다", "A"], ["먼저 연락 오길 기다린다", "B"], ["내가 뭘 잘못했는지 계속 곱씹는다", "C"], ["시간이 해결해준다고 믿는다", "D"]]],
+  ["사랑을 한 단어로 표현하면?", [["열정", "A"], ["신뢰", "B"], ["헌신", "C"], ["자유", "D"]]],
+];
+const RESULTS = {
+  A: ["🚜 불도저형", "마음이 향하면 직진! 표현이 확실해서 상대가 헷갈릴 일이 없어요. 다만 가끔은 상대의 속도에 맞춰 천천히 가보세요."],
+  B: ["😼 츤데레형", "겉은 시크, 속은 따뜻. 아는 사람만 아는 매력의 소유자예요. 마음을 조금만 더 표현하면 관계가 훨씬 깊어져요."],
+  C: ["🌻 해바라기형", "한 사람만 바라보는 순정파. 배려심이 깊지만, 자신의 마음도 소중히 하는 연습이 필요해요."],
+  D: ["🕊️ 자유영혼형", "구속 없는 편안한 연애를 추구해요. 쿨한 매력이 있지만 상대에겐 가끔 확신을 심어주세요."],
+};
+let idx = 0;
+const score = { A: 0, B: 0, C: 0, D: 0 };
+const box = $("#quiz");
+function render() {
+  if (idx >= QS.length) return result();
+  const q = QS[idx];
+  box.innerHTML =
+    '<div class="quiz-meta"><span>질문 ' + (idx + 1) + " / " + QS.length + "</span></div>" +
+    '<div class="progress"><div style="width:' + (idx / QS.length) * 100 + '%"></div></div>' +
+    '<div class="quiz-q">' + q[0] + "</div>" +
+    '<div class="choices">' +
+    q[1].map(function (c) { return '<button class="choice" data-t="' + c[1] + '">' + c[0] + "</button>"; }).join("") +
+    "</div>";
+  box.querySelectorAll(".choice").forEach(function (b) {
+    b.addEventListener("click", function () { score[b.dataset.t]++; idx++; render(); });
+  });
+}
+function result() {
+  let best = "A";
+  for (const k in score) if (score[k] > score[best]) best = k;
+  const r = RESULTS[best];
+  box.innerHTML =
+    '<div class="big-display">' + r[0] + "</div>" +
+    '<p class="center" style="font-size:1.02rem">' + r[1] + "</p>" +
+    '<div class="center mt"><button class="btn" id="retry">🔄 다시 하기</button></div>';
+  $("#retry").addEventListener("click", function () {
+    idx = 0;
+    for (const k in score) score[k] = 0;
+    render();
+  });
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기억력 카드 게임 — 짝 맞추기 | 심심풀이랜드</title>
+<meta name="description" content="뒤집힌 카드에서 같은 그림 짝을 찾는 기억력 게임! 최소 횟수 기록에 도전하세요.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <h1>🧩 기억력 카드 게임</h1>
+  <p class="lead">카드를 뒤집어 <strong>같은 그림 두 장</strong>을 찾으세요. 적은 시도로 다 맞출수록 기억력 등급이 올라가요!</p>
+  <div class="card">
+    <div class="quiz-meta"><span id="tries">시도: 0회</span><span id="found">찾은 짝: 0 / 8</span></div>
+    <div class="memory-grid" id="grid"></div>
+    <div class="result" id="out"></div>
+  </div>
+</main>
+<script src="../assets/common.js"></script>
+<script>
+const EMOJIS = ["🍎", "🍌", "🍇", "🍓", "🍑", "🥝", "🍉", "🍒"];
+let cards, open = [], tries = 0, found = 0, lock = false;
+const grid = $("#grid");
+
+function newGame() {
+  cards = shuffleArr(EMOJIS.concat(EMOJIS));
+  open = []; tries = 0; found = 0; lock = false;
+  $("#out").className = "result";
+  updateMeta();
+  grid.innerHTML = "";
+  cards.forEach(function (emo, i) {
+    const b = document.createElement("button");
+    b.className = "memory-card";
+    b.textContent = emo;
+    b.addEventListener("click", function () { flip(b, i); });
+    grid.appendChild(b);
+  });
+}
+function updateMeta() {
+  $("#tries").textContent = "시도: " + tries + "회";
+  $("#found").textContent = "찾은 짝: " + found + " / 8";
+}
+function flip(btn, i) {
+  if (lock || btn.classList.contains("open") || btn.classList.contains("done")) return;
+  btn.classList.add("open");
+  open.push({ btn: btn, i: i });
+  if (open.length === 2) {
+    tries++;
+    updateMeta();
+    const a = open[0], b = open[1];
+    if (cards[a.i] === cards[b.i]) {
+      a.btn.classList.remove("open"); b.btn.classList.remove("open");
+      a.btn.classList.add("done"); b.btn.classList.add("done");
+      found++;
+      updateMeta();
+      open = [];
+      if (found === 8) win();
+    } else {
+      lock = true;
+      setTimeout(function () {
+        a.btn.classList.remove("open");
+        b.btn.classList.remove("open");
+        open = [];
+        lock = false;
+      }, 750);
+    }
+  }
+}
+function win() {
+  let grade;
+  if (tries <= 12) grade = "🏆 천재적인 기억력!";
+  else if (tries <= 18) grade = "🎉 훌륭한 기억력이에요!";
+  else if (tries <= 25) grade = "😊 평균적인 기억력!";
+  else grade = "😅 오늘은 컨디션이 안 좋았나봐요!";
+  const out = $("#out");
+  out.className = "result show";
+  out.innerHTML =
+    '<div class="big">' + tries + "회 만에 성공!</div>" +
+    '<p class="center mt" style="font-weight:700">' + grade + "</p>" +
+    '<div class="center"><button class="btn" id="retry">🔄 새 게임</button></div>';
+  $("#retry").addEventListener("click", newGame);
+}
+newGame();
+</script>
+</body>
+</html>
